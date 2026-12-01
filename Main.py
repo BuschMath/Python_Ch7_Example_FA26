@@ -22,6 +22,22 @@ def readFile(filename):
 
     return dataDict
 
+def readFileWhile(filename):
+    with open(filename, "r") as dataFile:
+        dataDict = {}
+
+        key = 0
+        aLine = dataFile.readline()
+        while aLine != "":
+            key = key + 1
+            score = int(aLine)
+
+            dataDict[key] = [score]
+
+            aLine = dataFile.readline()
+
+    return dataDict
+
 pt1 = (0, 0, 0, 0)
 pt2 = (3, 4, 5, 6)
 distance = euclidD(pt1, pt2)
